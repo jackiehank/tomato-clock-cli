@@ -1,0 +1,16 @@
+[project]
+name = "tomato-clock-cli"
+version = "0.1.0"
+authors = [{name = "Jackie"}]
+license = {text = "MIT"}
+description = "A simple cli tool for tomato clock timing"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "rich>=14.1.0",
+]
+[project.urls]
+"Homepage" = "https://github.com/jackiehank/tomato-clock-cli"
+"Repository" = "https://github.com/jackiehank/tomato-clock-cli.git"
+[project.scripts]
+tomato-clock = "cli:main"
