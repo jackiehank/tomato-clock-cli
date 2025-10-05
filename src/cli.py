@@ -4,10 +4,11 @@ from rich.console import Console
 from rich.table import Table
 from rich import print as rprint
 
-from tasks import TaskManager
+from taskmanager import TaskManager
 from timer import TomatoTimer
+from task import Task
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 class TomatoClockCLI:
@@ -41,10 +42,10 @@ class TomatoClockCLI:
 
         for task in tasks:
             table.add_row(
-                str(task["id"]),
-                task["name"],
-                str(task["completed_pomodoros"]),
-                task["created_at"][:16].replace("T", " "),  # 简化时间显示
+                str(task.id),
+                task.name,
+                str(task.completed_pomodoros),
+                task.created_at[:16].replace("T", " "),  # 简化时间显示
             )
 
         self.console.print(table)
@@ -79,11 +80,11 @@ class TomatoClockCLI:
             return 1
 
         timer = TomatoTimer(duration_minutes=duration)
-        completed = timer.run(task["name"])
+        completed = timer.run(task)
 
         if completed:
             self.task_manager.increment_pomodoro_count(task_id_int)
-            rprint(f"[green]✓ 任务 '{task['name']}' 的番茄钟计数已更新[/green]")
+            # rprint(f"[green]✓ 任务 '{task.name}' 的番茄钟计数已更新[/green]")
 
         return 0
 

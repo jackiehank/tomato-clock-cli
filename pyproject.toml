@@ -1,6 +1,6 @@
 [project]
 name = "tomato-clock-cli"
-version = "0.1.0"
+version = "0.2.0"
 authors = [{name = "Jackie"}]
 license = {text = "MIT"}
 description = "A simple cli tool for tomato clock timing"
